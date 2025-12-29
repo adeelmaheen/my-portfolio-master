@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode Colors - Mapped from new palette */
+    --background: 0 0% 100%; /* White for light mode background */
+    --foreground: 218 60% 18%; /* Dark Teal (#26415E) - adjusted for HSL */
+
+    --card: 0 0% 100%;
+    --card-foreground: 218 60% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 60% 18%;
+
+    --primary: 218 60% 18%; /* Dark Teal (#26415E) - adjusted for HSL */
+    --primary-foreground: 0 0% 100%; /* White */
+
+    --secondary: 210 40% 66%; /* Light Blue (#83ABCE) - adjusted for HSL */
+    --secondary-foreground: 218 60% 18%; /* Dark text on light blue */
+
+    --muted: 330 20% 90%; /* Pale Pink (#E6C9D7) - adjusted for HSL */
+    --muted-foreground: 210 40% 66%; /* Light Blue for muted text */
+
+    --accent: 330 20% 90%; /* Pale Pink for accent */
+    --accent-foreground: 218 60% 18%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 210 40% 80%; /* Lighter blue for borders */
+    --input: 210 40% 80%;
+    --ring: 218 60% 18%; /* Primary color for ring */
+
+    --radius: 0.5rem;
+
+    /* Hero Gradient Colors - Light Mode (using new palette) */
+    --hero-gradient-from: 210 40% 66%; /* Light Blue */
+    --hero-gradient-to: 330 20% 90%; /* Pale Pink */
+  }
+
+  .dark {
+    /* Dark Mode Colors - Mapped from new palette */
+    --background: 218 60% 10%; /* Dark Navy (#0D1E4C) - adjusted for HSL */
+    --foreground: 0 0% 98%; /* Off-white for text */
+
+    --card: 218 60% 15%; /* Slightly lighter dark background for cards */
+    --card-foreground: 0 0% 98%;
+
+    --popover: 218 60% 15%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 218 60% 18%; /* Dark Teal (#26415E) - adjusted for HSL */
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 330 20% 70%; /* Light Purple (#C48CB3) - adjusted for HSL */
+    --secondary-foreground: 218 60% 18%;
+
+    --muted: 218 60% 12%; /* Darker navy for muted backgrounds */
+    --muted-foreground: 210 40% 66%; /* Light Blue for muted text */
+
+    --accent: 330 20% 70%; /* Light Purple for accent in dark mode */
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 218 60% 15%; /* Darker navy border */
+    --input: 218 60% 15%;
+    --ring: 218 60% 18%; /* Primary color for ring */
+
+    /* Hero Gradient Colors - Dark Mode (using new palette) */
+    --hero-gradient-from: 218 60% 10%; /* Dark Navy */
+    --hero-gradient-to: 218 60% 18%; /* Dark Teal */
+
+    /* Global Dark Mode Body Gradient (using new palette) */
+    --dark-body-gradient-from: 218 60% 10%; /* Dark Navy */
+    --dark-body-gradient-to: 218 60% 5%; /* Even darker navy */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply text-foreground;
+    scroll-behavior: smooth; /* For smooth scrolling to sections */
+    background-color: hsl(var(--background)); /* Default solid background */
+    background-image: none; /* Reset for light mode */
+  }
+
+  .dark body {
+    background-image: linear-gradient(
+      to bottom right,
+      hsl(var(--dark-body-gradient-from)),
+      hsl(var(--dark-body-gradient-to))
+    );
+    background-attachment: fixed; /* Ensures gradient covers full viewport */
+    background-size: cover; /* Ensure it covers the entire body */
+    background-repeat: no-repeat;
+    background-color: hsl(var(--dark-body-gradient-from)); /* Fallback for gradient */
+  }
+}
+
+/* Custom gradient classes for the new palette */
+.bg-gradient-to-r-primary-secondary {
+  background-image: linear-gradient(to right, hsl(var(--primary)), hsl(var(--secondary)));
+}
+
+.text-gradient-primary-secondary {
+  background-image: linear-gradient(to right, hsl(var(--primary)), hsl(var(--secondary)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hero specific gradient */
+.bg-hero-gradient {
+  background-image: linear-gradient(to bottom right, hsl(var(--hero-gradient-from)), hsl(var(--hero-gradient-to)));
+}
